@@ -1,0 +1,20 @@
+version: "3.9"
+
+# Supabase handles the database — no MongoDB or ChromaDB needed.
+# Redis is optional (rate limiting). Remove it if you don't need rate limiting.
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    depends_on:
+      - redis
+    command: uvicorn main:app --host 0.0.0.0 --port 8080

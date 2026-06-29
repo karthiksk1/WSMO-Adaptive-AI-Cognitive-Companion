@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  @apply text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+  background-color: #f5f0e8;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-gray-300 dark:bg-gray-700 rounded-full; }
+
+/* Markdown styles inside AI bubbles */
+.prose-chat p { margin-bottom: 0.75rem; }
+.prose-chat p:last-child { margin-bottom: 0; }
+.prose-chat ul, .prose-chat ol { padding-left: 1.5rem; margin-bottom: 0.75rem; }
+.prose-chat li { margin-bottom: 0.25rem; }
+.prose-chat h1,.prose-chat h2,.prose-chat h3 { font-weight: 600; margin: 1rem 0 0.5rem; }
+.prose-chat code { @apply bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded text-sm font-mono; }
+.prose-chat pre { @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto my-3 text-sm; }
+.prose-chat pre code { @apply bg-transparent p-0; }
+.prose-chat a { @apply text-indigo-500 underline; }
+.prose-chat strong { @apply font-semibold; }
+.prose-chat blockquote { @apply border-l-4 border-gray-300 dark:border-gray-600 pl-4 italic text-gray-600 dark:text-gray-400 my-2; }
+
+/* Hide Mermaid's built-in error UI */
+[id^="dmermaid"],
+.mermaid-error,
+#mermaid-error-message {
+  display: none !important;
+}
